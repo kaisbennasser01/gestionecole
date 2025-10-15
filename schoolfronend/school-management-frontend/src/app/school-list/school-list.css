@@ -1,0 +1,247 @@
+.school-list-container {
+  padding: 20px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 16px;
+  color: #666;
+}
+
+/* Error message */
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 20px 0;
+  border: 1px solid #f5c6cb;
+}
+
+.retry-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.retry-btn:hover {
+  background-color: #c82333;
+}
+
+/* No data message */
+.no-data {
+  text-align: center;
+  padding: 40px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.no-data button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.no-data button:hover {
+  background-color: #0056b3;
+}
+
+/* Table container */
+.table-container {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Table styling */
+.schools-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  font-size: 14px;
+}
+
+.schools-table th {
+  background-color: #f8f9fa;
+  color: #495057;
+  font-weight: 600;
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 2px solid #dee2e6;
+  white-space: nowrap;
+}
+
+.schools-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #dee2e6;
+  vertical-align: top;
+}
+
+.schools-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Logo cells */
+.logo-cell {
+  text-align: center;
+  width: 70px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 4px;
+  border: 1px solid #dee2e6;
+}
+
+/* Directors cell */
+.directors-cell {
+  max-width: 200px;
+  min-width: 150px;
+}
+
+.director-item {
+  margin-bottom: 8px;
+  padding: 4px 0;
+}
+
+.director-item:last-child {
+  margin-bottom: 0;
+}
+
+.director-ar {
+  color: #666;
+  font-size: 12px;
+}
+
+.director-phone {
+  color: #007bff;
+  font-size: 12px;
+}
+
+.no-directors {
+  color: #999;
+  font-style: italic;
+}
+
+/* Actions cell */
+.actions-cell {
+  white-space: nowrap;
+  width: 150px;
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin: 2px;
+  transition: all 0.2s ease;
+}
+
+.btn-edit {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #0056b3;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #c82333;
+}
+
+.btn-primary {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: #218838;
+}
+
+/* Add school container */
+.add-school-container {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .schools-table {
+    font-size: 12px;
+  }
+  
+  .schools-table th,
+  .schools-table td {
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .school-list-container {
+    padding: 10px;
+  }
+  
+  .schools-table {
+    font-size: 11px;
+  }
+  
+  .schools-table th,
+  .schools-table td {
+    padding: 6px 4px;
+  }
+  
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .directors-cell {
+    max-width: 120px;
+    min-width: 100px;
+  }
+}
+/* Taille des logos et signatures dans le tableau */
+.schools-table img.logo,
+.schools-table img.signature {
+  max-width: 60px;   /* largeur max */
+  max-height: 40px;  /* hauteur max */
+  object-fit: contain; /* garde les proportions */
+  border: 1px solid #ddd; /* optionnel : petit cadre */
+  padding: 2px; /* petit espace autour */
+  background-color: #fff; /* fond blanc */
+}

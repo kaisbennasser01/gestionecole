@@ -1,0 +1,110 @@
+<div class="school-list-container">
+  <h2>Liste des Écoles</h2>
+
+  <!-- Loading indicator -->
+  <div *ngIf="loading" class="loading">
+    Chargement des écoles...
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="error && !loading" class="error-message">
+    {{ error }}
+    <button (click)="loadSchools()" class="retry-btn">Réessayer</button>
+  </div>
+
+  <!-- Message si pas de données -->
+  <div *ngIf="!loading && !error && schools.length === 0" class="no-data">
+    <p>Aucune école trouvée dans la base de données.</p>
+    <button (click)="loadSchools()">Actualiser</button>
+  </div>
+
+  <!-- Tableau des écoles -->
+  <div *ngIf="!loading && !error && schools.length > 0" class="table-container">
+    <table class="schools-table">
+      <thead>
+        <tr>
+          <th>Nom FR</th>
+          <th>Nom AR</th>
+          <th>Adresse FR</th>
+          <th>Adresse AR</th>
+          <th>Ville FR</th>
+          <th>Ville AR</th>
+          <th>Code Postal</th>
+          <th>Dépendance FR</th>
+          <th>Dépendance AR</th>
+          <th>Délégation FR</th>
+          <th>Délégation AR</th>
+          <th>Téléphone</th>
+          <th>Fax</th>
+           <th>Logo FR</th>
+          <th>Logo AR</th>
+          <th>Signature</th> <!-- ✅ ajouté ici -->
+
+          <th>Directeurs</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let school of schools; trackBy: trackByNom">
+          <td>{{ school.nomEcoleFr }}</td>
+          <td>{{ school.nomEcoleAr || '-' }}</td>
+          <td>{{ school.adresseFr || '-' }}</td>
+          <td>{{ school.adresseAr || '-' }}</td>
+          <td>{{ school.villeFr || '-' }}</td>
+          <td>{{ school.villeAr || '-' }}</td>
+          <td>{{ school.codePostal || '-' }}</td>
+          <td>{{ school.dependanceFr || '-' }}</td>
+          <td>{{ school.dependanceAr || '-' }}</td>
+          <td>{{ school.delegationFr || '-' }}</td>
+          <td>{{ school.delegationAr || '-' }}</td>
+          <td>{{ school.telecole || '-' }}</td>
+          <td>{{ school.fax || '-' }}</td>
+          
+          <td class="logo-cell">
+            <img *ngIf="school.logoFr" [src]="school.logoFr" alt="Logo FR" class="logo">
+            <span *ngIf="!school.logoFr">-</span>
+          </td>
+          
+          <td class="logo-cell">
+            <img *ngIf="school.logoAr" [src]="school.logoAr" alt="Logo AR" class="logo">
+            <span *ngIf="!school.logoAr">-</span>
+          </td>
+          <td class="signature">
+            <img *ngIf="school.signature" [src]="school.signature" alt="signature" class="signature">
+            <span *ngIf="!school.signature">-</span>
+          </td>
+          <td class="directors-cell">
+            <div *ngIf="school.directors && school.directors.length > 0; else noDirectors">
+              <div *ngFor="let director of school.directors" class="director-item">
+                <strong>{{ director.nomFr }}</strong>
+                <span *ngIf="director.nomAr" class="director-ar">({{ director.nomAr }})</span>
+                <br *ngIf="director.phone">
+                <span *ngIf="director.phone" class="director-phone">📞 {{ director.phone }}</span>
+              </div>
+            </div>
+            <ng-template #noDirectors>
+              <span class="no-directors">Aucun directeur</span>
+            </ng-template>
+          </td>
+
+          <td class="actions-cell">
+            <button (click)="editSchool(school.nomEcoleFr)" class="btn btn-edit">
+              Modifier
+            </button>
+            <button (click)="deleteSchool(school.nomEcoleFr)" class="btn btn-delete">
+              Supprimer
+            </button>
+          </td>
+           
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Bouton d'ajout -->
+  <div class="add-school-container">
+    <button [routerLink]="['/add']" class="btn btn-primary">
+      Ajouter une école
+    </button>
+  </div>
+</div>

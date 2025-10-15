@@ -1,0 +1,228 @@
+<div class="container mt-4">
+  <!-- 🔧 Titre dynamique -->
+  <h2 class="mb-4 text-primary text-center">
+    <span *ngIf="!isEditMode">🏫 Ajouter une École</span>
+    <span *ngIf="isEditMode">✏️ Modifier l'École</span>
+  </h2>
+
+  <!-- 🔧 Message d'erreur -->
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <!-- 🔧 Indicateur de chargement -->
+  <div *ngIf="loading" class="text-center mb-3">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="mt-2">{{ isEditMode ? 'Chargement des données de l\'école...' : 'Traitement en cours...' }}</p>
+  </div>
+
+  <!-- 🔧 Formulaire -->
+  <div *ngIf="!loading">
+    <form [formGroup]="schoolForm" (ngSubmit)="onSubmit()" class="needs-validation">
+
+      <!-- 🟦 Informations de base -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-primary text-white">Informations de base</div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nomEcoleFr" class="form-label">Nom École  *</label>
+              <input type="text" id="nomEcoleFr" formControlName="nomEcoleFr"
+                class="form-control" required minlength="3"
+                [class.is-invalid]="schoolForm.get('nomEcoleFr')?.invalid && schoolForm.get('nomEcoleFr')?.touched">
+            </div>
+            <div class="col-md-6">
+              <label for="nomEcoleAr" class="form-label">إسم المدرسة</label>
+              <input type="text" id="nomEcoleAr" formControlName="nomEcoleAr"
+                class="form-control"
+                pattern="^[\u0600-\u06FF\s]+$"
+                title="Seules les lettres arabes sont autorisées">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🟩 Adresse + Informations administratives -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-success text-white">Adresse</div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="adresseFr" class="form-label">Adresse </label>
+              <textarea id="adresseFr" formControlName="adresseFr" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-md-6">
+              <label for="adresseAr" class="form-label">العنوان</label>
+              <textarea id="adresseAr" formControlName="adresseAr"
+                class="form-control" rows="2"
+                pattern="^[\u0600-\u06FF\s]+$"
+                title="Seules les lettres arabes sont autorisées"></textarea>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <label for="villeFr" class="form-label">Ville </label>
+              <input type="text" id="villeFr" formControlName="villeFr" class="form-control">
+            </div>
+            <div class="col-md-4">
+              <label for="villeAr" class="form-label">المدينة</label>
+              <input type="text" id="villeAr" formControlName="villeAr"
+                class="form-control"
+                pattern="^[\u0600-\u06FF\s]+$"
+                title="Seules les lettres arabes sont autorisées">
+            </div>
+            <div class="col-md-4">
+              <label for="codePostal" class="form-label">Code Postal</label>
+              <input type="text" id="codePostal" formControlName="codePostal"
+                class="form-control"
+                pattern="^[0-9]{4}$"
+                title="Doit contenir exactement 4  chiffres">
+            </div>
+          </div>
+
+          <div class="row g-3 mt-3">
+            <div class="col-md-6">
+              <label for="dependanceFr" class="form-label">Dépendance </label>
+              <input type="text" id="dependanceFr" formControlName="dependanceFr" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label for="dependanceAr" class="form-label">المعتمدية</label>
+              <input type="text" id="dependanceAr" formControlName="dependanceAr"
+                class="form-control"
+                pattern="^[\u0600-\u06FF\s]+$"
+                title="Seules les lettres arabes sont autorisées">
+            </div>
+          </div>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <label for="delegationFr" class="form-label">Délégation </label>
+              <input type="text" id="delegationFr" formControlName="delegationFr" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label for="delegationAr" class="form-label">المندوبية الجهوية </label>
+              <input type="text" id="delegationAr" formControlName="delegationAr"
+                class="form-control"
+                pattern="^[\u0600-\u06FF\s]+$"
+                title="Seules les lettres arabes sont autorisées">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🟨 Contact -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-info text-white">Contact</div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="telecole" class="form-label">Téléphone École</label>
+              <input type="text" id="telecole" formControlName="telecole"
+                class="form-control"
+                pattern="^[0-9]{8}$"
+                title="Doit contenir exactement 8 chiffres">
+            </div>
+            <div class="col-md-6">
+              <label for="fax" class="form-label">Fax</label>
+              <input type="text" id="fax" formControlName="fax"
+                class="form-control"
+                pattern="^[0-9]{8}$"
+                title="Doit contenir exactement 8 chiffres">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🖼 Logos -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-secondary text-white">Logos</div>
+        <div class="card-body row g-3">
+          <div class="col-md-6">
+            <label for="logoFr" class="form-label">Logo Français</label>
+            <input type="file" id="logoFr" (change)="onLogoFrSelected($event)" accept="image/*" class="form-control">
+            <div *ngIf="previewLogoFr" class="mt-2 text-center">
+              <img [src]="previewLogoFr" class="img-thumbnail" style="max-height: 120px;" alt="Aperçu Logo FR">
+              <p class="small text-muted mt-1">
+                <span *ngIf="selectedLogoFr">Nouveau fichier sélectionné</span>
+                <span *ngIf="!selectedLogoFr && isEditMode">Logo actuel</span>
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="logoAr" class="form-label">Logo Arabe</label>
+            <input type="file" id="logoAr" (change)="onLogoArSelected($event)" accept="image/*" class="form-control">
+            <div *ngIf="previewLogoAr" class="mt-2 text-center">
+              <img [src]="previewLogoAr" class="img-thumbnail" style="max-height: 120px;" alt="Aperçu Logo AR">
+              <p class="small text-muted mt-1">
+                <span *ngIf="selectedLogoAr">Nouveau fichier sélectionné</span>
+                <span *ngIf="!selectedLogoAr && isEditMode">Logo actuel</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div> 
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-secondary text-white">signature</div>
+        <div class="card-body row g-3">
+          <div class="col-md-6">
+            <label for="signature" class="form-label">signature</label>
+            <input type="file" id="signature" (change)="onsignatureSelected($event)" accept="image/*" class="form-control">
+            <div *ngIf="previewsignature" class="mt-2 text-center">
+              <img [src]="previewsignature" class="img-thumbnail" style="max-height: 120px;" alt="Aperçu signature">
+              <p class="small text-muted mt-1">
+                <span *ngIf="selectedsignature">Nouveau fichier sélectionné</span>
+                <span *ngIf="!selectedsignature && isEditMode">Logo actuel</span>
+              </p>
+            </div>
+          </div>
+         
+        </div>
+      </div>
+
+      <!-- 👔 Directeurs -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-dark text-white">Directeurs</div>
+        <div class="card-body">
+          <div formArrayName="directors">
+            <div *ngFor="let director of directors.controls; let i = index" [formGroupName]="i" class="row g-2 align-items-center mb-2">
+              <div class="col-md-4">
+                <input formControlName="nomFr" placeholder="Nom (FR)" class="form-control">
+              </div>
+              <div class="col-md-4">
+                <input formControlName="nomAr" placeholder="Nom (AR)"
+                  class="form-control"
+                  pattern="^[\u0600-\u06FF\s]+$"
+                  title="Seules les lettres arabes sont autorisées">
+              </div>
+              <div class="col-md-3">
+                <input formControlName="phone" placeholder="Téléphone"
+                  class="form-control"
+                  pattern="^[0-9]{8}$"
+                  title="Doit contenir exactement 8 chiffres">
+              </div>
+              <div class="col-md-1 text-end">
+                <button type="button" (click)="removeDirector(i)" class="btn btn-danger btn-sm">×</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" (click)="addDirector()" class="btn btn-outline-secondary btn-sm mt-2">
+            + Ajouter Directeur
+          </button>
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="text-center mt-4">
+        <button type="submit" [disabled]="!schoolForm.valid || loading" class="btn btn-primary px-4">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          <span *ngIf="loading">{{ isEditMode ? 'Modification...' : 'Création...' }}</span>
+          <span *ngIf="!loading">{{ isEditMode ? '✅ Modifier École' : '✅ Créer École' }}</span>
+        </button>
+        <button type="button" (click)="router.navigate(['/schools'])" class="btn btn-outline-dark ms-2 px-4">
+          ❌ Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

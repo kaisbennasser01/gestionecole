@@ -1,0 +1,29 @@
+/* Custom styles to complement Bootstrap */
+.container {
+  max-width: 800px;
+}
+form {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+fieldset {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 6px;
+}
+legend {
+  font-weight: 600;
+  color: #333;
+}
+.form-label {
+  font-weight: 500;
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+}
+.submit-button {
+  padding: 10px 20px;
+  font-size: 1.1rem;
+}
